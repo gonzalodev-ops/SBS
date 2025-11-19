@@ -33,6 +33,7 @@ const BuyerApp: React.FC = () => {
         .single();
 
       if (error) {
+        console.error("Product fetch error:", error);
         setError('Producto no encontrado o agotado');
       } else {
         setProduct(data);
@@ -100,7 +101,8 @@ const BuyerApp: React.FC = () => {
       toast.success('¡Apartado con éxito! Tienes 15 mins.');
     } catch (err: any) {
       console.error(err);
-      toast.error(err.message || 'No se pudo apartar. Intenta de nuevo.');
+      const msg = err?.message || (typeof err === 'string' ? err : 'No se pudo apartar. Intenta de nuevo.');
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -154,7 +156,8 @@ const BuyerApp: React.FC = () => {
 
     } catch (err: any) {
       console.error(err);
-      toast.error('Error subiendo comprobante');
+      const msg = err?.message || 'Error subiendo comprobante';
+      toast.error(msg);
     } finally {
       setUploading(false);
     }

@@ -108,7 +108,8 @@ const UploadProduct: React.FC = () => {
 
     } catch (error: any) {
       console.error(error);
-      toast.error(error.message || 'Error al crear producto');
+      const msg = error?.message || (typeof error === 'string' ? error : 'Error desconocido');
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -201,6 +202,7 @@ const ReconcileOrders: React.FC = () => {
 
     if (error) {
       toast.error('Error cargando ordenes');
+      console.error(error);
     } else {
       setOrders(data || []);
     }
@@ -234,8 +236,9 @@ const ReconcileOrders: React.FC = () => {
       if (error) throw error;
       toast.success('Pago confirmado');
       setOrders(prev => prev.filter(o => o.id !== orderId));
-    } catch (err) {
-      toast.error('Error al confirmar');
+    } catch (err: any) {
+      const msg = err?.message || 'Error al confirmar';
+      toast.error(msg);
     } finally {
       setProcessingId(null);
     }
