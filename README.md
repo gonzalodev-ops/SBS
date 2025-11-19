@@ -1,11 +1,22 @@
-<div align="center">
+# Puente de Pago (v4) Setup
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+To make this application work, you need to connect it to your Supabase backend.
 
-  <h1>Built with AI Studio</h2>
+## 1. Supabase Setup
+1. Create a new project at [database.new](https://database.new).
+2. Go to the **SQL Editor** in your Supabase dashboard.
+3. Copy and paste the SQL script provided in your PDF (Pages 1-3) to create the tables (`products`, `orders`, `order_items`, `payment_proofs`) and the RPC function (`reserve_product_v4`).
+4. **Important**: Create the Storage Buckets.
+   - Go to **Storage**.
+   - Create a public bucket named `products`.
+   - Create a public bucket named `proofs`.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 2. Environment Variables
+This application expects the following values. Since this is a demo environment, you will need to hardcode them in `lib/supabaseClient.ts` or ensure your environment supports `.env`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
 
-</div>
+## 3. Usage
+- **Seller URL**: `/#/seller` (Upload products, review orders)
+- **Buyer URL**: `/#/item/{product_id}` (Reserve and pay)

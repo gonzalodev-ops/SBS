@@ -1,0 +1,7 @@
+{
+  "name": "Puente de Pago (v4)",
+  "description": "A frictionless B2B reverse auction terminal designed for live sales. Includes Seller Cabina and Buyer Célula.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
